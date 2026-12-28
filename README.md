@@ -10,6 +10,27 @@ A full-stack QR-based school management and attendance system combining a normal
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs-assets/screenshot-login.png" alt="QR & Manual Login Screen" width="62%" />
+</p>
+
+| Student Dashboard | Teacher Dashboard |
+| :---: | :---: |
+| ![Student Dashboard](docs-assets/screenshot-student-dashboard.png) | ![Teacher Dashboard](docs-assets/screenshot-teacher-dashboard.png) |
+
+---
+
+## Demo Walkthrough
+
+1. **Select Classroom & Scan QR (`index.php`):** Choose a class (e.g., `Mathematics (CLS01)`) and scan a sample QR code from `qr_codes/` (e.g., `STU001_QR`) or use **Manual Login**.
+2. **Automatic Attendance & Hardware Feedback (`login.php`):** Valid student logins verify enrollment, insert a timestamped `Present` record in MySQL, and send serial signal `'1'` to the Arduino (Green LED + short beep); invalid logins send `'0'` (Red LED + long beep).
+3. **Student Dashboard (`student_dashboard.php`):** View enrolled classes, overall grade average, exam scores, and attendance rate/history.
+4. **Teacher Dashboard (`teacher_dashboard.php`):** Log in as `TCH001` (`John Doe`) to add grades via `sp_EnterGrade` (firing `trg_CalcFinalGrade`), edit/delete existing grades inline, and monitor live attendance.
+
+---
+
 ## Entity Relationship Diagram
 
 ![Entity Relationship Diagram](erd.jpeg)
